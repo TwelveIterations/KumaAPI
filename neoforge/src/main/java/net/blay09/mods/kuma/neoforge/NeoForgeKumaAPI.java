@@ -10,7 +10,6 @@ import net.blay09.mods.kuma.api.WorldInputEvent;
 import net.blay09.mods.kuma.screen.KeyBindsScreenHooks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
-import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -126,8 +125,8 @@ public class NeoForgeKumaAPI {
                 if (keyMapping.isActiveAndMatchesKey(event.getKeyEvent())) {
                     final var client = Minecraft.getInstance();
                     final var window = client.getWindow();
-                    int mouseX = Mth.floor(client.mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
-                    int mouseY = Mth.floor(client.mouseHandler.ypos() * (double) window.getGuiScaledHeight() / (double) window.getScreenHeight());
+                    double mouseX = client.mouseHandler.getScaledXPos(window);
+                    double mouseY = client.mouseHandler.getScaledYPos(window);
                     final var inputEvent = new ScreenInputEvent(event.getScreen(), event.getKeyEvent(), mouseX, mouseY, keyMapping);
                     if (keyMapping.ignoresScreenFocus() || !inputEvent.hasFocusedElement()) {
                         if (keyMapping.handleScreenInput(inputEvent)) {
