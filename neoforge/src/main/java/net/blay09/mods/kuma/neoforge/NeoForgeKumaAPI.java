@@ -128,11 +128,9 @@ public class NeoForgeKumaAPI {
                     double mouseX = client.mouseHandler.getScaledXPos(window);
                     double mouseY = client.mouseHandler.getScaledYPos(window);
                     final var inputEvent = new ScreenInputEvent(event.getScreen(), event.getKeyEvent(), mouseX, mouseY, keyMapping);
-                    if (keyMapping.ignoresScreenFocus() || !inputEvent.hasFocusedElement()) {
-                        if (keyMapping.handleScreenInput(inputEvent)) {
-                            event.setCanceled(true);
-                            return;
-                        }
+                    if (keyMapping.handleScreenInput(inputEvent)) {
+                        event.setCanceled(true);
+                        return;
                     }
                 }
             }
