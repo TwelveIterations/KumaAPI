@@ -77,7 +77,7 @@ public class ForgeKumaAPIClient {
                     continue;
                 }
 
-                if (event.getAction() == InputConstants.PRESS && keyMapping.isActiveAndMatchesKey(event.getKey(), event.getKeycode(), event.getModifiers())) {
+                if (event.getAction() == InputConstants.PRESS && keyMapping.isActiveAndMatchesKey(event.getKey(), event.getInfo().keycode(), event.getModifiers())) {
                     keyMapping.handleWorldInput(new WorldInputEvent(event.getInfo(), keyMapping));
                     return;
                 }
@@ -120,7 +120,7 @@ public class ForgeKumaAPIClient {
                     continue;
                 }
 
-                if (keyMapping.isActiveAndMatchesKey(event.getKey(), event.getKeycode(), event.getModifiers())) {
+                if (keyMapping.isActiveAndMatchesKey(event.getInfo().key(), event.getInfo().keycode(), event.getModifiers())) {
                     final var client = Minecraft.getInstance();
                     final var window = client.getWindow();
                     int mouseX = Mth.floor(client.mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
