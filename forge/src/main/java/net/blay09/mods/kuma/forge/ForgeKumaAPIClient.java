@@ -13,7 +13,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.util.Mth;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -123,8 +122,8 @@ public class ForgeKumaAPIClient {
                 if (keyMapping.isActiveAndMatchesKey(event.getInfo().key(), event.getInfo().keycode(), event.getModifiers())) {
                     final var client = Minecraft.getInstance();
                     final var window = client.getWindow();
-                    int mouseX = Mth.floor(client.mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
-                    int mouseY = Mth.floor(client.mouseHandler.ypos() * (double) window.getGuiScaledHeight() / (double) window.getScreenHeight());
+                    double mouseX = client.mouseHandler.getScaledXPos(window);
+                    double mouseY = client.mouseHandler.getScaledYPos(window);
                     final var inputEvent = new ScreenInputEvent(event.getScreen(), event.getInfo(), mouseX, mouseY, keyMapping);
                     if (keyMapping.handleScreenInput(inputEvent)) {
                         return true;
