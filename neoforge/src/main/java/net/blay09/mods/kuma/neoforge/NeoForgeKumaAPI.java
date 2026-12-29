@@ -72,16 +72,7 @@ public class NeoForgeKumaAPI {
                 return;
             }
 
-            for (final var keyMapping : ManagedKeyMappingRegistry.getKeyMappings()) {
-                if (keyMapping.wasDown() && !keyMapping.isKeyRepeatEnabled()) {
-                    continue;
-                }
-
-                if (event.getAction() == 1 && keyMapping.isActiveAndMatchesKey(event.getKey(), event.getScanCode(), event.getModifiers())) {
-                    keyMapping.handleWorldInput(new WorldInputEvent(event.getKeyEvent(), keyMapping));
-                    return;
-                }
-            }
+            ManagedKeyMappingRegistry.handleWorldKey(event.getAction(), event.getKeyEvent());
         });
 
         NeoForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Pre event) -> {

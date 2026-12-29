@@ -71,16 +71,7 @@ public class ForgeKumaAPIClient {
                 return;
             }
 
-            for (final var keyMapping : ManagedKeyMappingRegistry.getKeyMappings()) {
-                if (keyMapping.wasDown() && !keyMapping.isKeyRepeatEnabled()) {
-                    continue;
-                }
-
-                if (event.getAction() == 1 && keyMapping.isActiveAndMatchesKey(event.getKey(), event.getScanCode(), event.getModifiers())) {
-                    keyMapping.handleWorldInput(new WorldInputEvent(event.getInfo(), keyMapping));
-                    return;
-                }
-            }
+            ManagedKeyMappingRegistry.handleWorldKey(event.getAction(), event.getInfo());
         });
 
         ScreenEvent.KeyPressed.Pre.BUS.addListener((event) -> {
