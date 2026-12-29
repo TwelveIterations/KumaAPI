@@ -1,6 +1,5 @@
 package net.blay09.mods.kuma.forge;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.kuma.ManagedKeyMappingRegistry;
 import net.blay09.mods.kuma.ManagedVanillaKeyMapping;
 import net.blay09.mods.kuma.NativeKeyModifierReconciler;
@@ -71,16 +70,7 @@ public class ForgeKumaAPIClient {
                 return;
             }
 
-            for (final var keyMapping : ManagedKeyMappingRegistry.getKeyMappings()) {
-                if (keyMapping.wasDown() && !keyMapping.isKeyRepeatEnabled()) {
-                    continue;
-                }
-
-                if (event.getAction() == InputConstants.PRESS && keyMapping.isActiveAndMatchesKey(event.getKey(), event.getInfo().keycode(), event.getModifiers())) {
-                    keyMapping.handleWorldInput(new WorldInputEvent(event.getInfo(), keyMapping));
-                    return;
-                }
-            }
+            ManagedKeyMappingRegistry.handleWorldKey(event.getAction(), event.getInfo());
         });
 
         ScreenEvent.KeyPressed.Pre.BUS.addListener((event) -> {

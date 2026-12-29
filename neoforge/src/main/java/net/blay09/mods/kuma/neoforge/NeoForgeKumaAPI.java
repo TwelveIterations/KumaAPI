@@ -1,6 +1,5 @@
 package net.blay09.mods.kuma.neoforge;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.kuma.ManagedVanillaKeyMapping;
 import net.blay09.mods.kuma.ManagedKeyMappingRegistry;
 import net.blay09.mods.kuma.NativeKeyModifierReconciler;
@@ -72,16 +71,7 @@ public class NeoForgeKumaAPI {
                 return;
             }
 
-            for (final var keyMapping : ManagedKeyMappingRegistry.getKeyMappings()) {
-                if (keyMapping.wasDown() && !keyMapping.isKeyRepeatEnabled()) {
-                    continue;
-                }
-
-                if (event.getAction() == InputConstants.PRESS && keyMapping.isActiveAndMatchesKey(event.getKeyEvent())) {
-                    keyMapping.handleWorldInput(new WorldInputEvent(event.getKeyEvent(), keyMapping));
-                    return;
-                }
-            }
+            ManagedKeyMappingRegistry.handleWorldKey(event.getAction(), event.getKeyEvent());
         });
 
         NeoForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Pre event) -> {
