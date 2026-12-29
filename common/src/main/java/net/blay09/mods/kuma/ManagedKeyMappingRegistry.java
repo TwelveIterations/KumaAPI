@@ -1,6 +1,9 @@
 package net.blay09.mods.kuma;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.kuma.api.ManagedKeyMapping;
+import net.blay09.mods.kuma.api.WorldInputEvent;
+import net.minecraft.client.input.KeyEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,5 +25,22 @@ public class ManagedKeyMappingRegistry {
         synchronized (keyMappings) {
             return keyMappings.stream().sorted(COMPARATOR).toList();
         }
+    }
+
+    public static boolean handleWorldKey(int action, KeyEvent event) {
+        if (action != InputConstants.PRESS && action != InputConstants.REPEAT) {
+            return false;
+        }
+
+        for (final var keyMapping : getKeyMappings()) {
+            if (action == InputConstants.REPEAT && !keyMapping.isKeyRepeatEnabled()) {
+                continue;
+            }
+
+            if (keyMapping.isActiveAndMatchesKey(event)) {
+                return keyMapping.handleWorldInput(new WorldInputEvent(event, keyMapping));
+            }
+        }
+        return false;
     }
 }
