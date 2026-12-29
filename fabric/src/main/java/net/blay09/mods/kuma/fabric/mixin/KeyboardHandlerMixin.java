@@ -1,7 +1,6 @@
 package net.blay09.mods.kuma.fabric.mixin;
 
 import net.blay09.mods.kuma.ManagedKeyMappingRegistry;
-import net.blay09.mods.kuma.api.WorldInputEvent;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
@@ -21,19 +20,10 @@ public class KeyboardHandlerMixin {
 
     @Inject(method = "keyPress(JILnet/minecraft/client/input/KeyEvent;)V", at = @At("HEAD"), cancellable = true)
     public void keyPress(long handle, int action, KeyEvent event, CallbackInfo callbackInfo) {
-        if (handle == minecraft.getWindow().handle() && minecraft.gui.screen() == null) {
-            for (final var keyMapping : ManagedKeyMappingRegistry.getKeyMappings()) {
-                if (keyMapping.wasDown() && !keyMapping.isKeyRepeatEnabled()) {
-                    continue;
-                }
-
-                if (keyMapping.isActiveAndMatchesKey(event)) {
-                    if (keyMapping.handleWorldInput(new WorldInputEvent(event, keyMapping))) {
-                        callbackInfo.cancel();
-                    }
-                    return;
-                }
-            }
+        if (handle == minecraft.getWindow().handle()
+                && minecraft.gui.screen() == null
+                && ManagedKeyMappingRegistry.handleWorldKey(action, event)) {
+            callbackInfo.cancel();
         }
     }
 
