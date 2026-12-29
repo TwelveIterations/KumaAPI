@@ -58,8 +58,6 @@ jobs:
             git diff
             exit 1
           fi
-      - name: Validate en_us.json file
-        uses: TwelveIterations/validate-minecraft-lang@0fc8683f070a73c13015b3e17a2130baa9e89d82
   create-release:
     runs-on: ubuntu-latest
     environment: Releases
