@@ -26,9 +26,10 @@ public class NeoForgeKumaExample {
                     return true;
                 })
                 .handleScreenInput(event -> {
-                    System.out.println("ALT+X pressed in screen");
+                    System.out.println("X pressed in screen");
                     return true;
                 })
+                .enableKeyRepeat()
                 .build();
 
         Kuma.createKeyMapping(Identifier.fromNamespaceAndPath("kuma_example", "alt_x_test"))
